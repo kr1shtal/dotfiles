@@ -1,6 +1,7 @@
 ;; Performance tweaks
 (setq gc-cons-threshold most-positive-fixnum
-      gc-cons-percentage 0.6)
+      gc-cons-percentage 0.6
+      read-process-output-max (* 1024 1024))
 
 ;; MELPA
 (require 'package)
@@ -94,11 +95,40 @@
   :config
   (evil-escape-mode 1))
 
+(use-package corfu
+  :ensure t
+  :demand t
+  :custom
+  (corfu-auto t)
+  (corfu-auto-delay 0.1)
+  (corfu-auto-prefix 2)
+  (corfu-cycle t)
+  :config
+  (global-corfu-mode 1))
+
+(use-package eglot
+  :ensure nil
+  :hook ((python-mode . eglot-ensure))
+  :config
+  (setq eglot-events-buffer-size 0
+        eglot-sync-connect nil)
+  (add-to-list 'eglot-server-programs
+               '((python-mode python-ts-mode) . ("jedi-language-server"))))
+
 (add-hook 'emacs-startup-hook
           (lambda ()
             (setq gc-cons-threshold (* 16 1024 1024)
                   gc-cons-percentage 0.1)))
 
 (custom-set-variables
- '(package-selected-packages '(evil evil-collection evil-escape)))
-(custom-set-faces)
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages nil))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
