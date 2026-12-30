@@ -6,44 +6,60 @@
 // To see all of Zed's default settings without changing your
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
-//
-// ~/.config/zed/settings.json
 {
-  "wsl_connections": [
-    {
-      "distro_name": "Debian",
-      "user": null,
-      "projects": [
-        {
-          "paths": ["/home/krishtal"],
-        },
-      ],
+  "languages": {
+    "HTML": {
+      "format_on_save": "off"
     },
-  ],
-  "terminal": {
-    "dock": "right",
+    "Python": {
+      "tab_size": 4
+    }
   },
-  "buffer_line_height": "standard",
-  "relative_line_numbers": "enabled",
+  "tab_size": 2,
+  "format_on_save": "on",
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "disable_ai": true,
+  "agent": {
+    "threads_sidebar": {
+      "auto_open": true
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "proxy": "",
+  "vim": {
+    "toggle_relative_line_numbers": true
+  },
+  "relative_line_numbers": "disabled",
   "autosave": "on_window_change",
-  "vim_mode": true,
-  "theme": "Zed Legacy: Andromeda",
+  "cursor_animation": {
+    "enabled": true
+  },
   "cursor_blink": false,
-  "buffer_font_size": 20.0,
-  "buffer_font_family": "Ioskeley Mono",
-  "buffer_font_features": { "calt": true },
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_line_height": "standard",
+  "project_panel": {
+    "dock": "left"
+  },
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
+    "anthropic_retention": false
   },
-
-  "tabs": {
-    "file_icons": true,
+  "session": {
+    "trust_all_worktrees": true
   },
-  "languages": {
-    "Python": {
-      "format_on_save": "on",
-      "tab_size": 4,
-    },
-  },
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "ui_font_size": 16,
+  "buffer_font_size": 18.0,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Jellybeans"
+  }
 }
