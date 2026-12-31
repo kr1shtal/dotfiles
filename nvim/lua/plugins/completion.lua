@@ -1,26 +1,33 @@
 return {
   {
-    'hrsh7th/cmp-nvim-lsp',
-    config = function()
-    end
+    "hrsh7th/cmp-nvim-lsp",
   },
 
   {
-    'L3MON4D3/LuaSnip',
+    "L3MON4D3/LuaSnip",
+
     dependencies = {
-      'saadparwaiz1/cmp_luasnip'
-    }
+      "saadparwaiz1/cmp_luasnip",
+    },
   },
 
   {
     "hrsh7th/nvim-cmp",
+
+    dependencies = {
+      "hrsh7th/cmp-nvim-lsp",
+      "L3MON4D3/LuaSnip",
+      "saadparwaiz1/cmp_luasnip",
+      "hrsh7th/cmp-buffer",
+    },
+
     config = function()
-      local cmp = require'cmp'
+      local cmp = require("cmp")
 
       cmp.setup({
         snippet = {
           expand = function(args)
-            require('luasnip').lsp_expand(args.body)
+            require("luasnip").lsp_expand(args.body)
           end,
         },
 
@@ -30,23 +37,24 @@ return {
         },
 
         mapping = cmp.mapping.preset.insert({
-          ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-          ['<C-f>'] = cmp.mapping.scroll_docs(4),
-          ['<C-p>'] = cmp.mapping.select_prev_item(cmp),
-          ['<C-n>'] = cmp.mapping.select_next_item(cmp),
-          ['<C-e>'] = cmp.mapping.abort(),
-          ['<C-y>'] = cmp.mapping.complete(),
-          ['<Tab>'] = cmp.mapping.confirm({ select = true }),
-
+          ["<C-b>"] = cmp.mapping.scroll_docs(-4),
+          ["<C-f>"] = cmp.mapping.scroll_docs(4),
+          ["<C-p>"] = cmp.mapping.select_prev_item(),
+          ["<C-n>"] = cmp.mapping.select_next_item(),
+          ["<C-e>"] = cmp.mapping.abort(),
+          ["<C-y>"] = cmp.mapping.complete(),
+          ["<Tab>"] = cmp.mapping.confirm({
+            select = true,
+          }),
         }),
 
         sources = cmp.config.sources({
-          { name = 'nvim_lsp' },
-          { name = 'luasnip' },
+          { name = "nvim_lsp" },
+          { name = "luasnip" },
         }, {
-          { name = 'buffer' },
-        })
+          { name = "buffer" },
+        }),
       })
-    end
-  }
+    end,
+  },
 }

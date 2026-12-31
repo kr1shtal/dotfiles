@@ -33,16 +33,30 @@ key.set("n", "-", "<C-x>")
 key.set("n", "<C-v>", "<C-w>v") -- Split vertical
 key.set("n", "<C-s>", "<C-w>s") -- Split horizontal
 key.set("n", "<C-=>", "<C-w>=") -- Equal window size
-key.set("n", "<C-q>", "<cmd>close<CR>") -- Close window 
+key.set("n", "<C-q>", "<cmd>close<CR>") -- Close window
 
 -- Window movement
 key.set("n", "<C-h>", "<C-w>h") -- Jump right
-key.set("n", "<C-k>", "<C-w>k") -- Jump up 
-key.set("n", "<C-j>", "<C-w>j") -- Jump down 
-key.set("n", "<C-l>", "<C-w>l") -- Jump left 
+key.set("n", "<C-k>", "<C-w>k") -- Jump up
+key.set("n", "<C-j>", "<C-w>j") -- Jump down
+key.set("n", "<C-l>", "<C-w>l") -- Jump left
 
 -- Window resize
-key.set("n", "<M-left>", "<C-w><") -- Right 
+key.set("n", "<M-left>", "<C-w><") -- Right
 key.set("n", "<M-right>", "<C-w>>")  -- Left
 key.set("n", "<M-down>", "<C-w>+")  -- Down
 key.set("n", "<M-up>", "<C-w>-")    -- Up
+
+-- Better navigation
+key.set("n", "J", "mzJ`z") -- Join lines
+
+-- Keep cursor centered
+key.set("n", "<C-d>", "<C-d>zz")
+key.set("n", "<C-u>", "<C-u>zz")
+-- key.set("n", "n", "nzzzv")
+-- key.set("n", "N", "Nzzzv")
+
+-- Delete without yanking
+key.set("n", "<leader>d", [["_d]])
+key.set("v", "<leader>d", [["_d]])
+
